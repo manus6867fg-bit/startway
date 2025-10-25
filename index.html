@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<title>Transformando problemas em inovações</title>
+			<style>
+				html,body{height:100%;}
+				body { font-family: Arial, Helvetica, sans-serif; display:flex; align-items:center; justify-content:center; min-height:100vh; margin:0; background:#f7f7f7; }
+				.card { background: #fff; padding:24px; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,0.06); max-width:520px; width:100%; text-align:center; }
+				img { max-width:100%; height:auto; border-radius:8px; display:block; margin:0 auto 16px; transition: opacity .45s ease, transform .45s ease; }
+				p { color:#222; line-height:1.5; text-align:left; font-size:15px; transition: opacity .45s ease, transform .45s ease; }
+				.center { text-align:center; }
+				button { margin-top:14px; padding:10px 16px; font-size:16px; border-radius:6px; border: none; background:#0078d4; color:#fff; cursor:pointer; }
+				button:disabled { background:#999; cursor:default; }
+				.hidden { opacity:0; transform: translateY(6px); }
+				@media (max-width:520px){ .card{ padding:18px } }
+			</style>
+	</head>
+	<body>
+			<div class="card">
+				<!-- A imagem Matheus.jpg deve estar na mesma pasta que este arquivo -->
+				<img id="matheusImg" src="Matheus.jpg" alt="Foto do Matheus" />
+
+				<p id="desc">Está vendo aquele cara simpático de fundo? Então, esse é o Matheus. Um cara lindo, inteligente e o genrinho que toda mãe sonha.
+				<br><br>
+				Mas ele tem um grande problema...ele é profundamente apaixonado por uma tal de Gabi. Então...no botão abaixo simulamos o efeito que essa mulher causa no Matheus, mas cuidado...pode haver sérios riscos ao ser clicado.</p>
+
+				<div class="center">
+					<button id="effectBtn" onclick="simulateEffect()">Simular efeito (clicar com cuidado)</button>
+				</div>
+			</div>
+
+		<script>
+			// Supõe que Matheus.jpg e queda.jpg estão na mesma pasta que este HTML.
+			// Preload da imagem de destino para evitar flicker.
+			const preload = new Image();
+			preload.src = 'queda.jpg';
+
+			function simulateEffect() {
+				const img = document.getElementById('matheusImg');
+				const desc = document.getElementById('desc');
+				const btn = document.getElementById('effectBtn');
+
+				// Adiciona classe para fazer fade out
+				img.classList.add('hidden');
+				desc.classList.add('hidden');
+
+				// Após a transição, troca o conteúdo e faz fade in
+				setTimeout(() => {
+					img.src = 'queda.jpg';
+					img.alt = 'Queda do Matheus';
+					desc.textContent = 'Pois é... acho que o Matheus tem uma quedinha pela Gabi...';
+
+					// força reflow antes de remover a classe para garantir transição
+					void img.offsetWidth;
+					img.classList.remove('hidden');
+					desc.classList.remove('hidden');
+
+							// desabilita botão para evitar múltiplos cliques
+							btn.disabled = true;
+
+							// mostrar o rodapé que estava escondido
+							const footer = document.getElementById('siteFooter');
+							if (footer) {
+								footer.style.display = 'block';
+								footer.setAttribute('aria-hidden','false');
+							}
+				}, 350);
+			}
+		</script>
+		<style>
+			/* rodapé inicialmente escondido; será exibido após o clique */
+			.site-footer{ display:none; position:fixed; left:0; right:0; bottom:8px; text-align:center; font-size:14px; color:#333; background:transparent; pointer-events:none; }
+			.site-footer::selection{ background:transparent }
+		</style>
+
+		<!-- Rodapé fixo com a frase solicitada (inicialmente escondido) -->
+		<footer id="siteFooter" class="site-footer" aria-hidden="true">vamos dar certo😉</footer>
+	</body>
+</html>
